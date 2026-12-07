@@ -1,6 +1,6 @@
 # Engineering Standard
 
-Version 17, 2026-10-13.
+Version 18, 2026-12-07.
 
 These rules apply to people and AI agents working on a project. Security and authority requirements apply regardless of task size.
 
@@ -105,6 +105,7 @@ The owner is the person who authorizes actions under §12. Delivery places a cha
 ## 10. Tasks and completion
 
 - Define tasks through actions, scope and acceptance criteria. Do not narrow criteria without the owner.
+- When starting a task, check that it has a tracker item and set it to in progress. If the project uses a tracker and the item is missing, tell the owner and continue.
 - Before closing a task, leave a brief record: delivered work, PR or commit links, verification evidence and deferred issues. Use the tracker's native links.
 - Close a task after its criteria are met. If they include deployment, merging alone is insufficient; a research task need not require deployment.
 - Do not close a parent initiative merely because a subtask finished without confirming its full scope and authority to close it.
