@@ -1,6 +1,6 @@
 # Engineering Standard
 
-Version 18, 2026-12-07.
+Version 19, 2026-12-15.
 
 These rules apply to people and AI agents working on a project. Security and authority requirements apply regardless of task size.
 
@@ -144,6 +144,11 @@ The owner is the person who authorizes actions under §12. Delivery places a cha
 - By default, after a local commit tell the owner what changed, verification, review status and remaining limits.
 - Push, PR creation, merge and deployment require additional owner instructions. Do not ask again if existing instructions already cover the current work.
 - For independent review, use a separate context without your own deliberations.
+- Whenever you start a subagent or a separate session, explicitly select the cheapest available model reasonably expected to do the work reliably; do not rely on inheriting your own model. Use the local or project mapping of tiers to models when supplied; otherwise compare available models by capability and cost. If the tool offers no choice, say so in the report.
+- Starting points: lowest tier for lookups, reading logs and applying a defined fix list; middle tier for implementation from a clear brief, test runs and CI follow-up; top tier for planning, coordination and ambiguous debugging. For reviews and other judgment-heavy work, establish the capability needed from risk and difficulty, then choose the cheapest model that meets it.
+- Choose the tier by the task; a failed attempt on a lower tier is not required first. Move up when evidence shows the model is insufficient, and record why.
+- For a narrow judgment (pass/fail against a threshold, triage, ranking), prefer a structured-judgment tool over a new agent. Give it raw evidence, not a conclusion. It does not replace a required review.
+- Keep runs bounded and context lean: split long work into steps that start from a compact handover (state, paths, open items), and avoid redundant rereading. Revisit primary evidence whenever verification or a changed assumption requires it.
 - Before repeated investigation or review, record one finite shared budget for the same problem in substantive attempts and/or measurable tokens. Reaching any declared limit exhausts the budget. Each new investigation or review run, including a failed run or post-fix reassessment, counts as an attempt; polling or waiting for the same run does not.
 - Fixes, splitting or renaming the same work do not reset its budget. The agent may extend it once, recording the reason and additional allowance; further extensions require an owner decision.
 - Elapsed minutes are not an investigation or review budget. Do not interrupt a running assessment or request an extension solely because time passed. Explicit owner deadlines and actual tool/resource failures still apply; a polling timeout is not a failure if the underlying run is still active. Diagnose suspected stalls using tool-specific health/progress evidence; stop or retry a confirmed failed or hung run within the attempt budget. Silence from a tool that buffers its output does not by itself prove a hang.
