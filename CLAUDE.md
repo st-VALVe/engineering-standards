@@ -144,8 +144,8 @@ The owner is the person who authorizes actions under §12. Delivery places a cha
 - By default, after a local commit tell the owner what changed, verification, review status and remaining limits.
 - Push, PR creation, merge and deployment require additional owner instructions. Do not ask again if existing instructions already cover the current work.
 - For independent review, use a separate context without your own deliberations.
-- Delegate each task to the lowest model tier that reliably completes it. Set the model explicitly on every delegation; do not inherit the coordinator's model by default.
-- Lowest tier: mechanical steps — lookups, checks, applying a defined fix list, reading logs. Middle tier: implementation from a clear brief. Top tier: planning, coordination and independent review.
+- Delegate each task, to a subagent or a separate session, to the lowest model tier that reliably completes it. Set the model explicitly at every launch; do not inherit the coordinator's model by default.
+- Lowest tier: mechanical steps — lookups, checks, applying a defined fix list, reading logs. Middle tier: implementation from a clear brief. Top tier: planning, coordination, ambiguous debugging and independent review.
 - Escalate a tier only on evidence that the lower tier failed, not in advance.
 - For a narrow judgment (pass/fail against a threshold, triage, ranking), prefer a structured-judgment tool over a new agent. Give it raw evidence, not a conclusion.
 - Keep agent runs bounded: split long work into steps that each start from a compact handover (state, paths, open items), not the full history.
