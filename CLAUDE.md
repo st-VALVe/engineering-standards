@@ -1,6 +1,6 @@
 # Engineering Standard
 
-Version 20, 2026-12-17.
+Version 21, 2026-12-17.
 
 These rules apply to people and AI agents working on a project. Security and authority requirements apply regardless of task size.
 
@@ -13,7 +13,9 @@ The owner is the person who authorizes actions under §12. Delivery places a cha
 - **Look before acting.** Check actual behavior, project rules, constraints and existing solutions.
 - **Strength lies in simplicity.** Choose the simplest complete solution. If fixes pile up, rethink the approach and simplify without dropping requirements.
 - **Stay focused.** Preserve unrelated behavior. Remove what your change makes obsolete. Track unrelated improvements separately.
-- **Finish the job.** Define success in observable terms and verify the outcome. Match process to risk and uncertainty.
+- **Finish the job.** Define success in observable terms and verify the outcome.
+- Keep the process no more complex than the task, accounting for risk and uncertainty.
+- Add procedures only for clear benefits.
 
 ## 2. Working approach
 
@@ -29,6 +31,7 @@ The owner is the person who authorizes actions under §12. Delivery places a cha
 - Give each module a clear responsibility. Separate business rules from UI, storage and transport where this reduces coupling.
 - Define inputs, results, errors and state ownership. Preserve contracts across implementations. Keep interfaces limited to consumer needs.
 - Respect dependency direction. Use composition, extension points and dependency inversion for real variation. Avoid speculative layers.
+- Never add abstractions solely for formal compliance.
 - Consolidate logic that shares meaning and reasons to change. Similar lines alone do not justify abstraction.
 
 ## 4. Code quality
@@ -60,7 +63,10 @@ The owner is the person who authorizes actions under §12. Delivery places a cha
 - Check branch, worktree and upstream before edits. Preserve others’ changes and investigate surprises before overwriting anything.
 - By default use a separate branch named `<type>/<TICKET>-<slug>`. Ticket optional. Rename an unused auto-named personal branch before its first commit. Never automatically rename shared or published branches.
 - Isolate concurrent writers or coordinate access. Respect locks and check ownership. A missing lock does not prove exclusive access.
-- Resolve conflicts by understanding both intents. Inspect the combined diff, verify behavior and run required checks.
+- Never remove another’s lock without verifying its owner, status and your authority.
+- Resolve conflicts by understanding both intents.
+- Never blindly pick either side.
+- Inspect the combined diff, verify behavior and run required checks.
 
 ## 8. Commits and pull requests
 
@@ -115,7 +121,9 @@ The owner is the person who authorizes actions under §12. Delivery places a cha
 - Push, PR creation, merge and deployment require owner instructions covering each action. Do not request permission twice.
 - For each agent or session launch explicitly choose the cheapest model capable of reliable work. Use local tier mappings or compare capability and cost. Report unavailable choice. Escalate on evidence and record why.
 - Use low tiers for lookups, middle tiers for defined implementation and high tiers for ambiguous diagnosis as starting points. No trial on a lower tier is required. Match reviews to difficulty and risk. Prefer structured judgment on raw evidence for narrow decisions. It cannot replace review.
-- Keep handovers concise. Review in a separate context without the implementer’s deliberations.
+- Keep handovers concise.
+- Reread only when needed.
+- Review in a separate context without the implementer’s deliberations.
 - Before repeated investigation or review set one finite budget for the problem in attempts or tokens. Count failed runs and reassessments, excluding polls. Fixes and splitting work never reset it.
 - Never interrupt a live run for elapsed time or silence alone. Honor explicit deadlines. Retry only a confirmed failure or stall based on progress evidence.
 - At any budget limit stop only that cycle, retain evidence and report blockers unless extending. You may extend once per problem with a recorded reason and allowance. Further extensions need owner approval.
@@ -123,7 +131,11 @@ The owner is the person who authorizes actions under §12. Delivery places a cha
 
 ## 14. Instructions
 
-- Write short, actionable rules with completion criteria. Remove repetition. Keep necessary commands, paths, formats and examples. Test changed instructions against representative tasks and failures.
+- Write one actionable rule per short item.
+- State completion criteria.
+- Remove repetition.
+- Keep necessary commands, paths, formats and examples.
+- Test changed instructions against representative tasks and failures.
 - By default write operational model instructions in English. Use the user’s language for communication.
 
 ## 15. Project application
