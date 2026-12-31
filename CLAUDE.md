@@ -1,6 +1,6 @@
 # Engineering Standard
 
-Version 21, 2026-12-17.
+Version 22, 2026-12-31.
 
 These rules apply to people and AI agents working on a project. Security and authority requirements apply regardless of task size.
 
@@ -136,7 +136,9 @@ The owner is the person who authorizes actions under §12. Delivery places a cha
 - Remove repetition.
 - Keep necessary commands, paths, formats and examples.
 - Test changed instructions against representative tasks and failures.
-- By default write operational model instructions in English. Use the user’s language for communication.
+- Use English exclusively for all work-facing communication, including drafts. This covers Jira and other ticket comments, Slack posts, Confluence pages, pull request descriptions, commit messages and descriptions, code and documentation comments, specifications, reports and evidence captions.
+- Private conversation with the owner may use the owner’s language. Work-facing material drafted in that conversation must still be in English.
+- By default, write internal model instructions in English.
 
 ## 15. Project application
 
